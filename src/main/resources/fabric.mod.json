@@ -3,7 +3,7 @@
   "id": "bedrockminer",
   "version": "${version}",
   "name": "BedrockMiner",
-  "description": "Fabric client mod for TNT-less Bedrock breaking (updated for Minecraft 26.4)",
+  "description": "Fabric client mod for TNT-less Bedrock breaking (updated for Minecraft 26.3)",
   "authors": [
     "rockerle"
   ],
@@ -26,7 +26,7 @@
   "depends": {
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": "~26.4",
+    "minecraft": "~26.3",
     "java": ">=25"
   }
 }

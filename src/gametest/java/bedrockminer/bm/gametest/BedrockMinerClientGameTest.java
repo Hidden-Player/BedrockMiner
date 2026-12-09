@@ -257,7 +257,7 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
             if (!stillBedrock) {
                 throw new AssertionError("Test 5 (Toggle OFF) FAILED");
             }
-            context.runOnClient(c -> c.player.sendSystemMessage(Component.literal("§a§l[全部 5/5 实测通过] MC 26.4 BedrockMiner 完美运行！")));
+            context.runOnClient(c -> c.player.sendSystemMessage(Component.literal("§a§l[全部 5/5 实测通过] MC 26.3 BedrockMiner 完美运行！")));
             context.waitTicks(50);
             LOGGER.info("ALL 5 LIVE VISUAL TESTS PASSED!");
         }
