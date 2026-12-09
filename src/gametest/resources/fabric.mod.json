@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "bedrockminer-gametest",
+  "version": "1.0.0",
+  "name": "BedrockMiner Client GameTest",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "bedrockminer.bm.gametest.BedrockMinerClientGameTest"
+    ]
+  },
+  "depends": {
+    "bedrockminer": "*"
+  }
+}

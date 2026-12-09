@@ -1,0 +1,23 @@
+# Gradle & Fabric Loom
+.gradle/
+build/
+run/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+
+# OS & local helper scripts
+.DS_Store
+Thumbs.db
+*.log
+*.bat
+!gradlew.bat
