@@ -1,10 +1,10 @@
-# ⛏️ BedrockMiner — 极速破基岩与万物不可破坏方块模组（MC 26.3 / 26.4）
+# ⛏️ BedrockMiner Continued — 极速破基岩与万物不可破坏方块模组（MC 26.3 / 26.4）
 
-![BedrockMiner MC 26.3 / 26.4 封面](docs/media/cover.png)
+![BedrockMiner Continued MC 26.3 / 26.4 实机封面](docs/media/cover.png)
 
 > **不到 1 秒瞬破 · 无需急迫 II 信标 · 零 TNT 风险 · 不止基岩，任何不可破坏方块通通一键破除！**
 >
-> **Blazing-fast, TNT-less Bedrock & Unbreakable Block breaking for Minecraft 26.3 & 26.4 (Fabric) — No Haste II Beacon Required!**
+> **Unofficial MIT continuation & bugfix port of [rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner) (discontinued at MC 1.21) for Minecraft 26.3 & 26.4 (Fabric, Java 25) — No Haste II Beacon Required!**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3%20%7C%2026.4-brightgreen)](#下载--downloads)
 [![Loader](https://img.shields.io/badge/Loader-Fabric%200.20.1%2B-blue)](#下载--downloads)

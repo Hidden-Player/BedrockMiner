@@ -2,15 +2,21 @@
   "schemaVersion": 1,
   "id": "bedrockminer",
   "version": "${version}",
-  "name": "BedrockMiner",
-  "description": "Fabric client mod for TNT-less Bedrock breaking (updated for Minecraft 26.3)",
+  "name": "BedrockMiner Continued",
+  "description": "Fast, TNT-less, Haste II-free client mod for breaking Bedrock and other unbreakable blocks. Unofficial MIT continuation & bugfix port of rockerle's BedrockMiner for Minecraft 26.3.",
   "authors": [
     "rockerle"
   ],
+  "contributors": [
+    "Hidden-Player"
+  ],
   "contact": {
-    "sources": "https://github.com/rockerle/BedrockMiner"
+    "homepage": "https://github.com/Hidden-Player/BedrockMiner",
+    "sources": "https://github.com/Hidden-Player/BedrockMiner",
+    "issues": "https://github.com/Hidden-Player/BedrockMiner/issues"
   },
   "license": "MIT",
+  "icon": "assets/bedrockminer/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
