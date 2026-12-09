@@ -1,22 +1,34 @@
-# ⛏️ BedrockMiner — 极速无 TNT 破基岩模组（MC 26.3 / 26.4）
+# ⛏️ BedrockMiner — 极速破基岩与万物不可破坏方块模组（MC 26.3 / 26.4）
 
-> **无需急迫 II 信标 · 仅需效率 V 镐 · 不到 1 秒瞬破基岩 · 无 TNT 零炸毁风险**
+![BedrockMiner MC 26.3 / 26.4 封面](docs/media/cover.png)
+
+> **不到 1 秒瞬破 · 无需急迫 II 信标 · 零 TNT 风险 · 不止基岩，任何不可破坏方块通通一键破除！**
 >
-> **Blazing-fast, TNT-less Bedrock breaking for Minecraft 26.3 & 26.4 (Fabric) — No Haste II Beacon Required!**
+> **Blazing-fast, TNT-less Bedrock & Unbreakable Block breaking for Minecraft 26.3 & 26.4 (Fabric) — No Haste II Beacon Required!**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3%20%7C%2026.4-brightgreen)](#下载--downloads)
 [![Loader](https://img.shields.io/badge/Loader-Fabric%200.20.1%2B-blue)](#下载--downloads)
 [![Java](https://img.shields.io/badge/Java-25-orange)](#从源码构建与实机测试--build--test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
+> [!CAUTION]
+> **⚠️ 多人游戏使用规范与免责声明 / Multiplayer & Disclaimer（使用前必读）**
+>
+> 1. **联机使用须先征得服主同意**：本模组属于客户端自动化辅助工具，主要面向**单人存档**及**已明确允许此类生电/技术辅助模组的多人服务器**。在任何多人服务器（Multiplayer / Realms）中使用前，**请务必主动向服主或管理员说明并取得明确同意**，严格遵守服务器规则。
+> 2. **反作弊与封禁风险**：未经允许在公共服务器或禁用自动化/破基岩机制的服务器中使用本模组，可能被判定为违规/作弊行为或触发反作弊插件（如 Grim、Vulcan、NCP 等）拦截与封禁；亦请勿在多人服破坏边界屏障、命令方块、结构方块等服务器管理保护设施。
+> 3. **责任自负（MIT 无担保条款）**：本模组按 [MIT 协议](./LICENSE) 以“现状（AS IS）”开源提供，不附带任何明示或暗示的担保。**因未经授权在多人服务器使用本模组，或因误操作导致的账号封禁、存档/建筑损毁及其他一切损失与纠纷，均由使用者本人自行承担全部责任，原作者（rockerle）及适配维护者不承担任何责任。**
+>
+> *English Summary: This is a client-side automation utility intended for singleplayer worlds and technical/SMP servers where such mods are explicitly permitted. **Always ask the server owner/administrators for permission before using this mod on any multiplayer server.** Unauthorized use may violate server rules or trigger anti-cheat bans. Provided "AS IS" under the MIT License — the original author and maintainers assume zero liability for bans, griefing disputes, or world damage.*
+
 ---
 
-## ✨ 为什么选它？核心亮点 / Key Highlights
+## ✨ 核心亮点：为什么比传统破基岩方案更爽？ / Key Highlights
 
-- ⚡ **极快速度，不到 1 秒瞬破基岩**：按 `B` 开启后左键轻点目标基岩，全自动完成「放活塞 → 插红石火把 → 精准卡帧替换破基岩 → 自动清理并回收活塞」，全程仅需约 **9~12 Tick（约 0.5 秒）**，指哪破哪、毫不拖泥带水。
-- ⛏️ **无需急迫 II 信标（No Haste II Beacon Needed）**：区别于必须背着信标满世界架急迫 II 的繁琐破基岩方案，本模组精准利用原版挖掘发包机制，**单凭一把效率 V（Efficiency V）的下界合金镐 / 钻石镐 / 金镐即可瞬破活塞**，真正做到随走随破！
-- 🛡️ **无 TNT、零炸毁风险**：全程纯活塞无头机制，不使用任何 TNT，在下界顶层、红石机器旁、主世界基岩层作业完全不用担心炸毁建筑或误伤自己。
-- 🧭 **全方向破除 + 自动垫脚 + 背包自动换槽**：支持**顶面、侧面（含粘性活塞）、底面（从下往上破穿下界顶层）**；遇到悬空位自动用史莱姆块/下界岩垫脚并在破完后自动清场；活塞、火把、垫脚方块放在主背包（非快捷栏）也会自动调取，用完的活塞自动掉落回收。
+- ⚡ **极快速度，不到 1 秒瞬破**：按 `B` 开启后左键轻点目标方块，全自动完成「放活塞 → 插红石火把 → 精准卡帧替换破除 → 自动清场并回收活塞」，全程仅约 **9~12 Tick（约 0.5 秒）**，连破成排基岩毫不拖泥带水。
+- ⛏️ **无需急迫 II 信标（No Haste II Beacon Needed）**：区别于同类模组（如必须背信标架急迫 II、且依赖 `malilib` + `Kotlin` 的方案），本模组**仅依赖 Fabric API**，精准利用原版挖掘发包机制，**单凭一把效率 V（Efficiency V）的下界合金镐 / 钻石镐 / 金镐即可瞬破活塞**，随走随破！
+- 🧱 **不止破基岩，任何不可破坏方块通通一键秒破**：开启状态下，手持物品**右键点击任意方块**即可将其加入/移出破除白名单——不仅能破**基岩（Bedrock）**，像**末地传送门框架（End Portal Frame）、强化深板岩（Reinforced Deepslate）、下界传送门框、黑曜石**等任何常规手段无法挖掘或极难挖掘的方块，凡是游戏机制允许被无头活塞替换清除的方块，全都能同样**不到 1 秒一键破除**！
+- 🛡️ **无 TNT、零炸毁风险**：全程纯无头活塞机制，不使用任何 TNT，在下界顶层、红石机器旁或主世界基岩层施工零误炸风险。
+- 🧭 **全方向破除 + 自动垫脚 + 主背包自动换槽**：支持**顶面、侧面（含粘性活塞）、底面（从下往上破穿下界顶层）**；悬空位自动用史莱姆块/下界岩垫脚并在破完后自动清场；活塞、红石火把和垫脚方块塞在主背包（非快捷栏）也会自动调取，用完的活塞完整掉落可回收。
 - 🧪 **真机实测验证**：在真实 **Minecraft 26.3 & 26.4 生存模式**单人世界中完成 5 项全方向自动化实机测试，全部 100% 通过。
 
 ---
@@ -27,7 +39,7 @@
 
 ![MC 26.4 生存模式实机演示：不到 1 秒瞬破地面与悬空基岩](docs/media/demo.gif)
 
-📺 **观看 / 下载 1280×720 高清 MP4 实机演示视频**：[docs/media/demo.mp4](docs/media/demo.mp4)
+📺 **观看 / 下载 1280×720 高清 MP4 实机演示视频（含配乐）**：[docs/media/demo.mp4](docs/media/demo.mp4)
 
 ### 实机三连拍对比（MC 26.4 生存模式）
 
@@ -43,7 +55,7 @@
 | **2** | 悬空 / 下界顶层基岩（需垫脚） | 效率 V 钻石镐 + **物资放在主背包** + 史莱姆块垫脚 | ✅ **通过**（自动换槽、自动垫脚、破除并清场） |
 | **3** | 侧面破基岩（水平方向） | 效率 V 下界合金镐 + **粘性活塞** + 下界岩 | ✅ **通过**（水平视角提前同步，侧面一次破穿） |
 | **4** | 头顶 / 底面破基岩（下界顶层下方视角） | 效率 V 下界合金镐 + 普通活塞 + 史莱姆块 | ✅ **通过**（从下方直接破穿头顶基岩） |
-| **5** | 白名单增删 & `B` 键关闭保护 | 右键黑曜石增删目标列表，按 `B` 关闭后左键基岩 | ✅ **通过**（关闭后不再误触发） |
+| **5** | 自定义白名单（不止基岩）& `B` 键关闭保护 | 右键黑曜石加入白名单直接破除，按 `B` 关闭后左键基岩 | ✅ **通过**（支持扩展任意可破方块，关闭后零误触发） |
 
 ---
 
@@ -62,12 +74,12 @@
 
 1. **准备物资**（放快捷栏或主背包均可，**不需要急迫 II 信标**）：
    - 一把 **效率 V（Efficiency V）** 的下界合金镐 / 钻石镐 / 金镐；
-   - 至少 **2 个普通活塞**（也支持粘性活塞，使用粘性活塞时请确保基岩背后没有可拉动方块）；
+   - 至少 **2 个普通活塞**（也支持粘性活塞，使用粘性活塞时请确保目标方块背后没有可拉动方块）；
    - **红石火把**；
-   - 若基岩周围悬空（如下界顶层），另备少量 **史莱姆块** 或 **下界岩** 供自动垫脚。
+   - 若目标周围悬空（如下界顶层），另备少量 **史莱姆块** 或 **下界岩** 供自动垫脚。
 2. **一键开启**：按 **`B`** 键（可在按键设置「基岩挖掘机 (BedrockMiner)」中自定义），快捷栏上方亮出绿色 **`Toggle bedrock miner on`**。
-3. **左键瞬破**：**左键点击**目标基岩即可在不到 1 秒内全自动破除并清场，用完后再次按 **`B`** 键关闭。
-4. **自定义目标方块（可选）**：开启状态下，手持物品**右键点击**任意方块可将其加入或移出破除白名单（默认仅包含基岩 `minecraft:bedrock`）。
+3. **左键瞬破基岩**：**左键点击**目标基岩即可在不到 1 秒内全自动破除并清场，用完后再次按 **`B`** 键关闭。
+4. **破除基岩以外的任意不可破坏方块**：开启状态下，手持任意物品**右键点击**想破的方块（如末地传送门框架、强化深板岩、黑曜石等），聊天栏提示 `Added ... to target block list` 后即可像破基岩一样左键一键瞬破；再次右键可移出列表。
 
 ---
 
