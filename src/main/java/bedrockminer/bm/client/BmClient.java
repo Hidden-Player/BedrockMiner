@@ -5,7 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 
@@ -19,9 +19,9 @@ public class BmClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        toggleMiner = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+        toggleMiner = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.bedrockminer.toggle_miner",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_B,
                 CATEGORY));
 
