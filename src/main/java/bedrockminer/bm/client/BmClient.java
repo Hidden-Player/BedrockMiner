@@ -21,7 +21,7 @@ public class BmClient implements ClientModInitializer {
     public void onInitializeClient() {
         toggleMiner = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bedrockminer.toggle_miner",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_B,
                 CATEGORY));
 
