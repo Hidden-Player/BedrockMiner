@@ -3,7 +3,7 @@
   "id": "bedrockminer",
   "version": "${version}",
   "name": "BedrockMiner Continued",
-  "description": "Fast, TNT-less, Haste II-free client mod for breaking Bedrock and other unbreakable blocks. Unofficial MIT continuation & bugfix port of rockerle's BedrockMiner for Minecraft 26.4.",
+  "description": "Fast, TNT-less, Haste II-free client mod for breaking Bedrock and whitelisted unbreakable blocks. Unofficial MIT continuation & multiplayer stability port of rockerle's BedrockMiner.",
   "authors": [
     "rockerle"
   ],
@@ -30,7 +30,7 @@
     "BedrockMiner.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.20.1",
+    "fabricloader": ">=0.18.4",
     "fabric-api": "*",
     "minecraft": "~26.4",
     "java": ">=25"

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
@@ -23,5 +24,7 @@ public class BmClient implements ClientModInitializer {
                 InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_B,
                 CATEGORY));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> Miner.onEndClientTick());
     }
 }

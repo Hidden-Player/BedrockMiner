@@ -1,72 +1,73 @@
-# ⛏️ BedrockMiner Continued — 极速破基岩与万物不可破坏方块模组（MC 26.3 / 26.4）
+# ⛏️ BedrockMiner Continued — 免急迫 II 信标轻量破基岩模组（MC 1.21.x & 26.1 ~ 26.4）
 
-![BedrockMiner Continued MC 26.3 / 26.4 实机封面](docs/media/cover.png)
+![BedrockMiner Continued 实机封面](docs/media/cover.png)
 
-> **不到 1 秒瞬破 · 无需急迫 II 信标 · 零 TNT 风险 · 不止基岩，任何不可破坏方块通通一键破除！**
+> **无需急迫 II 信标 · 仅依赖 Fabric API · 无 TNT · 覆盖 MC 1.21.1 / 1.21.4 / 1.21.11 与 26.1 ~ 26.4 全主流版本**
 >
-> **Unofficial MIT continuation & bugfix port of [rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner) (discontinued at MC 1.21) for Minecraft 26.3 & 26.4 (Fabric, Java 25) — No Haste II Beacon Required!**
+> **Unofficial MIT continuation, multi-version port & multiplayer stability upgrade of [rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner) (originally stopped at MC 1.21) for Minecraft `1.21.1`, `1.21.4`, `1.21.11`, `26.1.x`, `26.2`, `26.3`, and `26.4.x` (Fabric).**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3%20%7C%2026.4-brightgreen)](#下载--downloads)
-[![Loader](https://img.shields.io/badge/Loader-Fabric%200.20.1%2B-blue)](#下载--downloads)
-[![Java](https://img.shields.io/badge/Java-25-orange)](#从源码构建与实机测试--build--test)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.x%20%7C%2026.1--26.4-brightgreen)](#下载--downloads)
+[![Loader](https://img.shields.io/badge/Loader-Fabric-blue)](#下载--downloads)
+[![Java](https://img.shields.io/badge/Java-21%20%2F%2025-orange)](#从源码构建与实机测试--build--test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 > [!CAUTION]
 > **⚠️ 多人游戏使用规范与免责声明 / Multiplayer & Disclaimer（使用前必读）**
 >
-> 1. **联机使用须先征得服主同意**：本模组属于客户端自动化辅助工具，主要面向**单人存档**及**已明确允许此类生电/技术辅助模组的多人服务器**。在任何多人服务器（Multiplayer / Realms）中使用前，**请务必主动向服主或管理员说明并取得明确同意**，严格遵守服务器规则。
-> 2. **反作弊与封禁风险**：未经允许在公共服务器或禁用自动化/破基岩机制的服务器中使用本模组，可能被判定为违规/作弊行为或触发反作弊插件（如 Grim、Vulcan、NCP 等）拦截与封禁；亦请勿在多人服破坏边界屏障、命令方块、结构方块等服务器管理保护设施。
-> 3. **责任自负（MIT 无担保条款）**：本模组按 [MIT 协议](./LICENSE) 以“现状（AS IS）”开源提供，不附带任何明示或暗示的担保。**因未经授权在多人服务器使用本模组，或因误操作导致的账号封禁、存档/建筑损毁及其他一切损失与纠纷，均由使用者本人自行承担全部责任，原作者（rockerle）及适配维护者不承担任何责任。**
->
-> *English Summary: This is a client-side automation utility intended for singleplayer worlds and technical/SMP servers where such mods are explicitly permitted. **Always ask the server owner/administrators for permission before using this mod on any multiplayer server.** Unauthorized use may violate server rules or trigger anti-cheat bans. Provided "AS IS" under the MIT License — the original author and maintainers assume zero liability for bans, griefing disputes, or world damage.*
+> 1. **联机使用须先征得服主同意**：本模组属于客户端自动化辅助工具，主要面向**单人存档**及**明确允许生电/破基岩机制的多人服务器**。在任何多人服务器（Multiplayer / Realms）中使用前，**请务必先征得服主或管理员同意**。
+> 2. **服务器兼容性与延迟说明**：本模组不依赖急迫 II 信标，核心依赖原版无头活塞与效率 V 瞬挖阈值（`0.7F`）。`v2.4.0` 已针对多人服做了大量发包与同步优化，但在**高延迟（>120ms）/ 严重卡顿、启用了反作弊插件（Grim / Vulcan / NCP）**，或 **Paper / Purpur 关闭了 `allow-permanent-block-break-exploits`** 的服务器中，依然可能失败或被拦截。大型多人服重度大面积清基岩建议优先考虑下方推荐的急迫 II 经典模组。
+> 3. **内置管理方块保护**：自 `v2.4.0` 起，模组内置了服务器保护黑名单，禁止将**屏障（Barrier）、命令方块系列、结构方块、结构空位、拼图方块**加入破除白名单。
+> 4. **责任自负（MIT 无担保条款）**：本模组按 [MIT 协议](./LICENSE) 以“现状（AS IS）”提供，不附带任何担保；因未经授权在服务器使用或误操作造成的封禁与损失，由使用者自行承担责任。
 
 ---
 
-## ✨ 核心亮点：为什么比传统破基岩方案更爽？ / Key Highlights
+## 🎯 定位说明与同类优秀模组推荐 / Related Mods
 
-- ⚡ **极快速度，不到 1 秒瞬破**：按 `B` 开启后左键轻点目标方块，全自动完成「放活塞 → 插红石火把 → 精准卡帧替换破除 → 自动清场并回收活塞」，全程仅约 **9~12 Tick（约 0.5 秒）**，连破成排基岩毫不拖泥带水。
-- ⛏️ **无需急迫 II 信标（No Haste II Beacon Needed）**：区别于同类模组（如必须背信标架急迫 II、且依赖 `malilib` + `Kotlin` 的方案），本模组**仅依赖 Fabric API**，精准利用原版挖掘发包机制，**单凭一把效率 V（Efficiency V）的下界合金镐 / 钻石镐 / 金镐即可瞬破活塞**，随走随破！
-- 🧱 **不止破基岩，任何不可破坏方块通通一键秒破**：开启状态下，手持物品**右键点击任意方块**即可将其加入/移出破除白名单——不仅能破**基岩（Bedrock）**，像**末地传送门框架（End Portal Frame）、强化深板岩（Reinforced Deepslate）、下界传送门框、黑曜石**等任何常规手段无法挖掘或极难挖掘的方块，凡是游戏机制允许被无头活塞替换清除的方块，全都能同样**不到 1 秒一键破除**！
-- 🛡️ **无 TNT、零炸毁风险**：全程纯无头活塞机制，不使用任何 TNT，在下界顶层、红石机器旁或主世界基岩层施工零误炸风险。
-- 🧭 **全方向破除 + 自动垫脚 + 主背包自动换槽**：支持**顶面、侧面（含粘性活塞）、底面（从下往上破穿下界顶层）**；悬空位自动用史莱姆块/下界岩垫脚并在破完后自动清场；活塞、红石火把和垫脚方块塞在主背包（非快捷栏）也会自动调取，用完的活塞完整掉落可回收。
-- 🧪 **真机实测验证**：在真实 **Minecraft 26.3 & 26.4 生存模式**单人世界中完成 5 项全方向自动化实机测试，全部 100% 通过。
+破基岩模组圈子里一直有多款非常优秀的开源项目，大家按自己的游玩场景选最顺手的即可：
+
+| 模组仓库 | 协议 | 支持版本 | 是否需要急迫 II 信标 | 前置依赖 | 适合场景 |
+| :--- | :---: | :--- | :---: | :--- | :--- |
+| **[BedrockMiner Continued（本仓）](https://github.com/Hidden-Player/BedrockMiner)** | MIT | `1.21.1` / `1.21.4` / `1.21.11` / `26.1~26.4` | **不需要** | **仅 Fabric API** | 单人档 / 生电小服，不想背信标、想轻量随走随破 |
+| **[LXYan2333/Fabric-Bedrock-Miner](https://github.com/LXYan2333/Fabric-Bedrock-Miner)** | GPL-3.0 | `1.16.5 ~ 26.4` | 需要 | Fabric API + `malilib` + Kotlin | **多人服重度施工 / 批量队列连破 / 老版本（1.16~1.20）**，经典老牌、高延迟下更稳 |
+| **[bunnyi116/fabric-bedrock-miner](https://github.com/bunnyi116/fabric-bedrock-miner)** | GPL-3.0 | `1.19 ~ 26.3` | 需要 | Fabric API | **活跃维护的多人服破基岩模组**，功能成熟、配置丰富 |
+| **[rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner)** | MIT | `1.20.6` / `1.21` | **不需要** | **仅 Fabric API** | 本项目原作者仓库（停更于 1.21） |
 
 ---
 
-## 🎬 实机演示视频与截图 / Live In-Game Demo (MC 26.4 Survival)
+## 📦 全版本下载 / Downloads（v2.4.0）
 
-> 以下画面均直接录制于 **Minecraft 26.4 生存模式实机运行环境**（无急迫信标、仅效率 V 镐 + 活塞 + 红石火把 + 史莱姆块）：
+前往右侧 **[Releases (v2.4.0)](../../releases/tag/v2.4.0)** 下载对应 Minecraft 版本的纯净 `.jar` 放入 `.minecraft/mods` 文件夹即可：
 
-![MC 26.4 生存模式实机演示：不到 1 秒瞬破地面与悬空基岩](docs/media/demo.gif)
+| Minecraft 版本 | 兼容范围 (`fabric.mod.json`) | 源码分支 | 成品文件名 | 运行环境 | 实机验证 |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| **26.4 / 26.4.1** | `~26.4` | `main` | `bedrockminer-2.4.0+mc26.4.jar` | Fabric Loader ≥ `0.18.4` · Fabric API · **Java 25** | ✅ 5/5 生存实机通过 |
+| **26.3** | `~26.3` | `26.3` | `bedrockminer-2.4.0+mc26.3.jar` | Fabric Loader ≥ `0.18.4` · Fabric API · **Java 25** | ✅ 5/5 生存实机通过 |
+| **26.2** | `~26.2` | `26.2` | `bedrockminer-2.4.0+mc26.2.jar` | Fabric Loader ≥ `0.18.4` · Fabric API · **Java 25** | ✅ 5/5 生存实机通过 |
+| **26.1 / 26.1.1 / 26.1.2** | `~26.1` | `26.1` | `bedrockminer-2.4.0+mc26.1.jar` | Fabric Loader ≥ `0.18.4` · Fabric API · **Java 25** | ✅ 5/5 生存实机通过 |
+| **1.21.11** | `>=1.21.11 <1.22` | `1.21.11` | `bedrockminer-2.4.0+mc1.21.11.jar` | Fabric Loader ≥ `0.16.10` · Fabric API · **Java 21** | ✅ 5/5 生存实机通过 |
+| **1.21.4** | `~1.21.4` | `1.21.4` | `bedrockminer-2.4.0+mc1.21.4.jar` | Fabric Loader ≥ `0.16.10` · Fabric API · **Java 21** | ✅ 5/5 生存实机通过 |
+| **1.21 / 1.21.1** | `>=1.21 <=1.21.1` | `1.21.1` | `bedrockminer-2.4.0+mc1.21.1.jar` | Fabric Loader ≥ `0.16.10` · Fabric API · **Java 21** | ✅ 实机启动 + Mixin 核验通过 |
 
-📺 **观看 / 下载 1280×720 高清 MP4 实机演示视频（含配乐）**：[docs/media/demo.mp4](docs/media/demo.mp4)
+---
 
-### 实机三连拍对比（MC 26.4 生存模式）
+## ✨ 核心特点 / Key Features
 
-| 破除前（按 `B` 开启模式） | 瞬破瞬间（不到 0.5 秒，活塞/火把弹出） | 破除后（基岩变空洞，零残余） |
+- ⛏️ **无需急迫 II 信标，仅依赖 Fabric API**：单凭一把 **效率 V（Efficiency V）** 的下界合金镐 / 钻石镐 / 金镐 + 2 个活塞 + 红石火把即可破除，不用架信标，也不用装 `malilib` 或 Kotlin。
+- ⚡ **单点快捷破除，无 TNT 风险**：按 `B` 开启后左键轻点目标基岩，全自动完成「预备快捷栏 → 放活塞 → 垫脚（按需）→ 插红石火把 → 卡帧替换破除 → 自动清场回收活塞」，单人下约 **0.5~0.7 秒** 完成。
+- 🧭 **全方向支持 + 主背包自动预备**：支持顶面、侧面（含粘性活塞）、底面（从下方破穿下界顶层）；悬空位优先寻找已有实心支撑面，无实心面时才合法依附邻块垫脚（史莱姆块/下界岩）并在破完后清理；支持物资放在主背包或分堆存放。
+- 🧱 **自定义目标白名单 + 安全黑名单**：开启状态下右键点击末地传送门框架、强化深板岩、黑曜石等方块可加入/移出破除列表；服务器管理类方块（屏障、命令方块、结构方块等）默认禁止添加。
+
+---
+
+## 🎬 实机演示（MC 26.4 生存模式，无急迫信标）
+
+![MC 26.4 生存模式实机演示](docs/media/demo.gif)
+
+📺 **1280×720 MP4 实机演示视频**：[docs/media/demo.mp4](docs/media/demo.mp4)
+
+| 破除前（按 `B` 开启模式） | 破除瞬间（活塞/火把弹出） | 破除后（基岩清除并自动清场） |
 | :---: | :---: | :---: |
-| ![破除前](docs/media/before.png) | ![瞬破瞬间](docs/media/action.png) | ![破除后](docs/media/after.png) |
-
-### 5 项全方向实机测试结果（26.3 & 26.4 双版本均通过）
-
-| 序号 | 实测场景 | 装备与条件 | 服务端实测结果 |
-| :---: | :--- | :--- | :---: |
-| **1** | 地面基岩（顶面左键） | 效率 V 下界合金镐 + 快捷栏普通活塞 + 红石火把 | ✅ **通过**（约 0.5 秒破成空气，残余自动清理） |
-| **2** | 悬空 / 下界顶层基岩（需垫脚） | 效率 V 钻石镐 + **物资放在主背包** + 史莱姆块垫脚 | ✅ **通过**（自动换槽、自动垫脚、破除并清场） |
-| **3** | 侧面破基岩（水平方向） | 效率 V 下界合金镐 + **粘性活塞** + 下界岩 | ✅ **通过**（水平视角提前同步，侧面一次破穿） |
-| **4** | 头顶 / 底面破基岩（下界顶层下方视角） | 效率 V 下界合金镐 + 普通活塞 + 史莱姆块 | ✅ **通过**（从下方直接破穿头顶基岩） |
-| **5** | 自定义白名单（不止基岩）& `B` 键关闭保护 | 右键黑曜石加入白名单直接破除，按 `B` 关闭后左键基岩 | ✅ **通过**（支持扩展任意可破方块，关闭后零误触发） |
-
----
-
-## 📦 下载 / Downloads
-
-直接前往右侧 **[Releases](../../releases)** 页面下载对应 Minecraft 版本的纯净 `.jar` 放入 `.minecraft/mods` 文件夹即可：
-
-| Minecraft 版本 | 源码分支 | 成品文件名 | 运行依赖 |
-| :--- | :--- | :--- | :--- |
-| **26.4**（最新正式版） | `main` | `bedrockminer-2.3.0+mc26.4.jar` | Fabric Loader ≥ `0.20.1`、Fabric API（26.4 版）、Java 25 |
-| **26.3** | `26.3` | `bedrockminer-2.3.0+mc26.3.jar` | Fabric Loader ≥ `0.20.1`、Fabric API（26.3 版）、Java 25 |
+| ![破除前](docs/media/before.png) | ![破除瞬间](docs/media/action.png) | ![破除后](docs/media/after.png) |
 
 ---
 
@@ -74,33 +75,40 @@
 
 1. **准备物资**（放快捷栏或主背包均可，**不需要急迫 II 信标**）：
    - 一把 **效率 V（Efficiency V）** 的下界合金镐 / 钻石镐 / 金镐；
-   - 至少 **2 个普通活塞**（也支持粘性活塞，使用粘性活塞时请确保目标方块背后没有可拉动方块）；
+   - 至少 **2 个普通活塞**（也支持粘性活塞）；
    - **红石火把**；
-   - 若目标周围悬空（如下界顶层），另备少量 **史莱姆块** 或 **下界岩** 供自动垫脚。
-2. **一键开启**：按 **`B`** 键（可在按键设置「基岩挖掘机 (BedrockMiner)」中自定义），快捷栏上方亮出绿色 **`Toggle bedrock miner on`**。
-3. **左键瞬破基岩**：**左键点击**目标基岩即可在不到 1 秒内全自动破除并清场，用完后再次按 **`B`** 键关闭。
-4. **破除基岩以外的任意不可破坏方块**：开启状态下，手持任意物品**右键点击**想破的方块（如末地传送门框架、强化深板岩、黑曜石等），聊天栏提示 `Added ... to target block list` 后即可像破基岩一样左键一键瞬破；再次右键可移出列表。
+   - 若目标周围悬空（如下界顶层），另备少量 **下界岩** 或 **史莱姆块** 用于垫脚。
+2. **站稳地面**：破除瞬间请站在实心方块上（不要跳跃腾空或泡在水下，否则原版 5 倍挖掘减速会导致效率 V 无法瞬破活塞）。
+3. **按 `B` 开启**（按键可在「控制 → 基岩挖掘机 (BedrockMiner)」自定义），快捷栏上方提示绿色 `Toggle bedrock miner on`。
+4. **左键点击基岩**即可自动破除并清场；用完再按 `B` 关闭。
+5. **扩展目标方块**：开启状态下手持工具**右键**末地传送门框架、强化深板岩、黑曜石等方块即可加入/移出目标列表。
 
 ---
 
-## 🔧 v2.3.0 适配与修复清单 / Changelog
+## 🔧 更新日志 / Changelog
 
-- **全面升级至 Minecraft 26.3 & 26.4**：迁移至 MC 26.x 官方无混淆 API、`KeyMapping.Category`、`InputConstants.Type.KEYBOARD`、`ServerboundMovePlayerPacket.Rot` 与 Java 25，新增中英文按键本地化。
-- **修复原版收尾时序坑**：将第二个活塞的清理延后 2 Tick，避免同帧误拆导致服务端缩回事件被跳过，大幅提升破基岩一次成功率。
-- **修复侧面破基岩水平朝向偏差**：针对服务端 `LivingEntity.yHeadRot` 延迟 1 Tick 同步的问题，提前发送水平朝向数据包，彻底修复侧面破基岩朝向错误。
-- **修复主背包自动换槽 & 跨维度防护**：使用 MC 26.x 原生 `ContainerInput.SWAP` 替代已移除的 `pickFromInventory`，并修复切换下界维度后的状态机刷新与效率 V 镐校验 Bug。
+### v2.4.0（多版本全系列适配 + 多人服稳定性大修）
+- **一次性覆盖 7 个主流版本**：新增 `1.21.1`（兼 `1.21`）、`1.21.4`、`1.21.11`（Java 21）以及 `26.1.x`、`26.2`（Java 25），同步升级 `26.3`、`26.4.x` 至 `v2.4.0`。
+- **修复多人服放置坐标与非法悬空放置（AirPlace）**：所有 `BlockHitResult` 改为精确的方块表面法线坐标，不再指向方块中心；选点时优先寻找已有实心底面的火把位，需要垫脚时严格校验存在真实邻块，杜绝悬空空气放置被 Paper/反作弊拦截。
+- **主背包物资前置预备（Pre-Staging）**：在放第一个活塞前一次性把效率 V 镐、活塞（含拆成 1+1 两堆的情况）、红石火把、垫脚方块整理到独立快捷栏槽位，彻底消除核心破除帧中发 `SWAP` 容器包导致的联机背包错乱。
+- **状态机分帧确认 + 延长联机等待容错**：拆分 `WAITPISTON` / `PLACESUPPORT` / `WAITSUPPORT` 阶段避免同 Tick 连放被拒；活塞伸出超时由 `15 ticks` 放宽至 `40 ticks (2.0s)`；清场阶段等待服务端确认目标方块已消失（`3~14 ticks`），未破除时给出明确提示。
+- **修复联机/晃鼠标时的水平朝向被覆盖**：在 `ClientTickEvents.END_CLIENT_TICK`（`LocalPlayer.sendPosition()` 之后）补发锁定朝向包，彻底避免玩家微动鼠标或 20-tick 同步包把服务端 `yHeadRot` 冲掉。
+- **新增落地/水下检测与管理方块黑名单**：腾空或水下时友好提示站稳再破；禁止右键添加屏障、命令方块、结构方块、拼图方块到破除列表。
+
+### v2.3.0
+- 首次将 `rockerle/BedrockMiner` 迁移至 Minecraft 26.3 & 26.4（无混淆 API + Java 25），修复收尾时序坑、侧面水平朝向偏差与主背包换槽兼容。
 
 ---
 
 ## 🛠️ 从源码构建与实机测试 / Build & Test
 
-需要 **JDK 25**：
+各版本分别位于对应分支（`main` 为 `26.4`，其余为 `26.3` / `26.2` / `26.1` / `1.21.11` / `1.21.4` / `1.21.1`），构建环境需 **JDK 25**（`1.21.x` 分支会自动以 `release = 21` 编译并重映射为 Java 21 兼容产物）：
 
 ```bash
-# 编译纯净正式版 JAR（输出至 build/libs/，不含测试代码）
+# 编译纯净正式版 JAR（输出至 build/libs/）
 ./gradlew build
 
-# 启动真实 MC 生存单人世界，运行 5 项全方向破基岩自动化实测
+# 启动真实 MC 生存单人世界，运行 5 项全方向破基岩与黑名单自动化实测（1.21.4+ & 26.x 支持）
 ./gradlew runClientGameTest
 ```
 
@@ -108,6 +116,6 @@
 
 ## 🙏 原作者致谢与开源协议 / Credits & License
 
-- 本项目基于原作者 **rockerle** 的开源项目 **[rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner)**（停更于 MC `1.21`）进行二次适配与修复。
+- 本项目基于原作者 **rockerle** 的开源项目 **[rockerle/BedrockMiner](https://github.com/rockerle/BedrockMiner)**（停更于 MC `1.21`）进行多版本适配与多人服稳定性修复。
 - 模组源码沿用原仓库的 **[MIT License](./LICENSE)**，保留原作者版权声明。
-- 演示视频 `docs/media/demo.mp4` 中使用的游戏背景音乐为 Minecraft 官方唱片 **《Pigstep》**（作曲：Lena Raine），版权归 Mojang Studios / 原作者所有，仅作为 Minecraft 游戏实机演示配乐，不适用本项目 MIT 开源协议。
+- 演示视频 `docs/media/demo.mp4` 中的游戏背景音乐为 Minecraft 官方唱片 **《Pigstep》**（作曲：Lena Raine），版权归 Mojang Studios / 原作者所有，不适用本项目 MIT 开源协议。

@@ -38,10 +38,13 @@ public class MultiPlayerGameModeMixin {
 
     @Unique
     private Miner bedrockminer$getMiner() {
-        if (minecraft.player == null) {
+        if (minecraft.player == null || minecraft.level == null) {
             return null;
         }
         if (bedrockminer$miner == null || bedrockminer$miner.getPlayer() != minecraft.player) {
+            if (bedrockminer$miner != null) {
+                bedrockminer$miner.reset();
+            }
             bedrockminer$miner = new Miner(minecraft.player);
         }
         return bedrockminer$miner;
@@ -71,7 +74,11 @@ public class MultiPlayerGameModeMixin {
 
     @Inject(at = @At("TAIL"), method = "tick")
     public void bedrockminer$tick(CallbackInfo ci) {
-        if (minecraft.player == null) {
+        if (minecraft.player == null || minecraft.level == null) {
+            if (bedrockminer$miner != null) {
+                bedrockminer$miner.reset();
+                bedrockminer$miner = null;
+            }
             return;
         }
         Miner m = bedrockminer$getMiner();
@@ -109,18 +116,25 @@ public class MultiPlayerGameModeMixin {
                 && minecraft.hitResult != null
                 && minecraft.hitResult.getType() == HitResult.Type.BLOCK) {
             Miner m = bedrockminer$getMiner();
-            if (m == null) {
+            if (m == null || m.isRunning()) {
                 return;
             }
             bedrockminer$interacting = true;
             Block toAdd = player.level().getBlockState(((BlockHitResult) minecraft.hitResult).getBlockPos()).getBlock();
+            if (Miner.isBlacklisted(toAdd)) {
+                player.sendSystemMessage(
+                        Component.literal("§cProtected admin block cannot be added: ").append(toAdd.getName())
+                );
+                cir.setReturnValue(InteractionResult.FAIL);
+                cir.cancel();
+                return;
+            }
             if (m.getTargetBlocks().contains(toAdd)) {
                 m.removeTargetBlock(toAdd);
                 player.sendSystemMessage(
                         Component.literal("Removed ").append(toAdd.getName()).append(" from target block list")
                 );
-            } else {
-                m.addTargetBlock(toAdd);
+            } else if (m.addTargetBlock(toAdd)) {
                 player.sendSystemMessage(
                         Component.literal("Added ").append(toAdd.getName()).append(" to target block list")
                 );
