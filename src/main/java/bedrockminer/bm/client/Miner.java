@@ -15,7 +15,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -150,7 +150,7 @@ public class Miner {
                 this.lockedLookDir = placeLookDir;
                 sendLookDirection(placeLookDir);
                 if (!selectHotbarOrFallback(pistonSlot1, false, pistonType)) {
-                    player.sendOverlayMessage(Component.literal("§4Need at least 2 pistons in inventory!"));
+                    player.displayClientMessage(Component.literal("§4Need at least 2 pistons in inventory!"), true);
                     this.reset();
                     break;
                 }
@@ -178,7 +178,7 @@ public class Miner {
                 }
                 stateTicks++;
                 if (stateTicks > WAIT_BLOCK_TIMEOUT_TICKS) {
-                    player.sendOverlayMessage(Component.literal("§4Piston placement failed or rejected by server"));
+                    player.displayClientMessage(Component.literal("§4Piston placement failed or rejected by server"), true);
                     this.reset();
                 }
             }
@@ -188,12 +188,12 @@ public class Miner {
                     break;
                 }
                 if (!selectHotbarOrFallback(supportSlot, false, allowedSupportBlocks)) {
-                    player.sendOverlayMessage(Component.literal("§4Need slime block or netherrack for torch support"));
+                    player.displayClientMessage(Component.literal("§4Need slime block or netherrack for torch support"), true);
                     this.reset();
                     break;
                 }
                 if (!placeBlockAgainstNeighbor(supportBlock)) {
-                    player.sendOverlayMessage(Component.literal("§ePlace a block nearby to support the redstone torch"));
+                    player.displayClientMessage(Component.literal("§ePlace a block nearby to support the redstone torch"), true);
                     this.reset();
                     break;
                 }
@@ -215,7 +215,7 @@ public class Miner {
                     break;
                 }
                 if (stateTicks > WAIT_BLOCK_TIMEOUT_TICKS) {
-                    player.sendOverlayMessage(Component.literal("§4Support block placement timed out"));
+                    player.displayClientMessage(Component.literal("§4Support block placement timed out"), true);
                     this.reset();
                 }
             }
@@ -225,7 +225,7 @@ public class Miner {
                     break;
                 }
                 if (!selectHotbarOrFallback(torchSlot, false, Items.REDSTONE_TORCH)) {
-                    player.sendOverlayMessage(Component.literal("§4No redstone torch found in inventory"));
+                    player.displayClientMessage(Component.literal("§4No redstone torch found in inventory"), true);
                     this.reset();
                     break;
                 }
@@ -245,7 +245,7 @@ public class Miner {
             }
             case MINEPISTON -> {
                 if (stateTicks > EXTEND_TIMEOUT_TICKS || this.pistonPlacement == null) {
-                    player.sendOverlayMessage(Component.literal("§4Piston did not extend in time, try again"));
+                    player.displayClientMessage(Component.literal("§4Piston did not extend in time, try again"), true);
                     this.reset();
                     break;
                 }
@@ -300,7 +300,7 @@ public class Miner {
                     breakBlock(supportBlock, false);
                 }
                 if (!targetBroken) {
-                    player.sendOverlayMessage(Component.literal("§eTarget not broken (server lag or headless pistons disabled)"));
+                    player.displayClientMessage(Component.literal("§eTarget not broken (server lag or headless pistons disabled)"), true);
                 }
                 this.reset();
             }
@@ -312,11 +312,11 @@ public class Miner {
         this.reset();
         Block clickedBlock = player.level().getBlockState(bp).getBlock();
         if (isBlacklisted(clickedBlock)) {
-            player.sendOverlayMessage(Component.literal("§cProtected admin block cannot be broken"));
+            player.displayClientMessage(Component.literal("§cProtected admin block cannot be broken"), true);
             return;
         }
         if (!player.onGround() || player.isUnderWater()) {
-            player.sendOverlayMessage(Component.literal("§eStand firmly on ground (out of water) to break bedrock"));
+            player.displayClientMessage(Component.literal("§eStand firmly on ground (out of water) to break bedrock"), true);
             return;
         }
 
@@ -334,19 +334,19 @@ public class Miner {
                 || targetPistonPos.equals(player.blockPosition().above())
                 || player.level().isOutsideBuildHeight(targetPistonPos)
                 || !isWithinReach(targetPistonPos)) {
-            player.sendOverlayMessage(Component.literal("§eCouldn't find valid piston location"));
+            player.displayClientMessage(Component.literal("§eCouldn't find valid piston location"), true);
             this.reset();
             return;
         }
         this.pistonPlacement = new PistonPlacement(targetPistonPos, extendDir);
 
         if (!checkPickaxe()) {
-            player.sendOverlayMessage(Component.literal("§5No Pickaxe with Efficiency V in inventory found!"));
+            player.displayClientMessage(Component.literal("§5No Pickaxe with Efficiency V in inventory found!"), true);
             this.reset();
             return;
         }
         if (countItem(Items.REDSTONE_TORCH) < 1) {
-            player.sendOverlayMessage(Component.literal("§4No redstone torch found in inventory!"));
+            player.displayClientMessage(Component.literal("§4No redstone torch found in inventory!"), true);
             this.reset();
             return;
         }
@@ -355,19 +355,19 @@ public class Miner {
         } else if (countItem(Items.STICKY_PISTON) >= 2) {
             this.pistonType = Items.STICKY_PISTON;
         } else {
-            player.sendOverlayMessage(Component.literal("§4Need at least 2 pistons (or sticky pistons) in inventory!"));
+            player.displayClientMessage(Component.literal("§4Need at least 2 pistons (or sticky pistons) in inventory!"), true);
             this.reset();
             return;
         }
 
         this.torchPos = findRedstoneTorchPlace(pistonPlacement.pos(), pistonPlacement.dir());
         if (this.torchPos == null) {
-            player.sendOverlayMessage(Component.literal("§eCouldn't find valid redstone torch spot (place a nearby block)"));
+            player.displayClientMessage(Component.literal("§eCouldn't find valid redstone torch spot (place a nearby block)"), true);
             this.reset();
             return;
         }
         if (this.supportBlock != null && countItems(allowedSupportBlocks) < 1) {
-            player.sendOverlayMessage(Component.literal("§4Need slime block or netherrack for torch support"));
+            player.displayClientMessage(Component.literal("§4Need slime block or netherrack for torch support"), true);
             this.reset();
             return;
         }
@@ -375,7 +375,7 @@ public class Miner {
         // Pre-stage all needed items into distinct hotbar slots BEFORE placing anything
         int swappedCount = stageHotbarSlots();
         if (swappedCount < 0) {
-            player.sendOverlayMessage(Component.literal("§4Failed to prepare items in hotbar"));
+            player.displayClientMessage(Component.literal("§4Failed to prepare items in hotbar"), true);
             this.reset();
             return;
         }
@@ -520,11 +520,11 @@ public class Miner {
     }
 
     private void swapIntoHotbar(int backpackSlot, int hotbarSlot) {
-        interactionManager.handleContainerInput(
+        interactionManager.handleInventoryMouseClick(
                 player.inventoryMenu.containerId,
                 backpackSlot,
                 hotbarSlot,
-                ContainerInput.SWAP,
+                ClickType.SWAP,
                 player
         );
     }
@@ -643,11 +643,11 @@ public class Miner {
                 return i;
             }
         }
-        return inv.getSelectedSlot();
+        return inv.selected;
     }
 
     private void setSelectedHotbarSlot(int slot) {
-        player.getInventory().setSelectedSlot(slot);
+        player.getInventory().selected = slot;
         netHandler.send(new ServerboundSetCarriedItemPacket(slot));
     }
 

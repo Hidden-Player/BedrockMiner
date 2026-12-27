@@ -83,7 +83,6 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
             });
 
             context.waitTicks(15);
-            context.getInput().lookAt(bedrock1);
             context.getInput().pressKey(BmClient.toggleMiner);
             context.waitTicks(10);
 
@@ -126,7 +125,6 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
                 player.inventoryMenu.broadcastChanges();
             });
             context.waitTicks(15);
-            context.getInput().lookAt(bedrock2);
 
             context.runOnClient(client -> client.gameMode.startDestroyBlock(bedrock2, Direction.UP));
             context.waitTicks(50);
@@ -165,7 +163,6 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
                 player.inventoryMenu.broadcastChanges();
             });
             context.waitTicks(15);
-            context.getInput().lookAt(bedrockSide);
 
             context.runOnClient(client -> client.gameMode.startDestroyBlock(bedrockSide, Direction.NORTH));
             context.waitTicks(50);
@@ -206,7 +203,6 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
                 player.inventoryMenu.broadcastChanges();
             });
             context.waitTicks(15);
-            context.getInput().lookAt(bedrockCeiling);
 
             context.runOnClient(client -> client.gameMode.startDestroyBlock(bedrockCeiling, Direction.DOWN));
             context.waitTicks(50);
@@ -261,7 +257,7 @@ public class BedrockMinerClientGameTest implements FabricClientGameTest {
             if (!stillBedrock) {
                 throw new AssertionError("Test 5b (Toggle OFF) FAILED");
             }
-            context.runOnClient(c -> c.player.sendSystemMessage(Component.literal("§a§l[ALL 5/5 v2.4.0 TESTS PASSED]")));
+            context.runOnClient(c -> c.player.displayClientMessage(Component.literal("§a§l[ALL 5/5 v2.4.0 TESTS PASSED]"), false));
             LOGGER.info("ALL 5 LIVE SURVIVAL TESTS (INCLUDING BLACKLIST & SPLIT-BACKPACK) PASSED!");
         }
     }
