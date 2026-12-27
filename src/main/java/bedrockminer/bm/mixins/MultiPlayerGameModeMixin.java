@@ -99,8 +99,9 @@ public class MultiPlayerGameModeMixin {
             } else {
                 bedrockminer$clickMine = true;
             }
-            minecraft.player.sendOverlayMessage(
-                    Component.literal(String.format("Toggle bedrock miner %s", bedrockminer$clickMine ? "§2on" : "§4off"))
+            minecraft.player.displayClientMessage(
+                    Component.literal(String.format("Toggle bedrock miner %s", bedrockminer$clickMine ? "§2on" : "§4off")),
+                    true
             );
         }
 
@@ -122,8 +123,9 @@ public class MultiPlayerGameModeMixin {
             bedrockminer$interacting = true;
             Block toAdd = player.level().getBlockState(((BlockHitResult) minecraft.hitResult).getBlockPos()).getBlock();
             if (Miner.isBlacklisted(toAdd)) {
-                player.sendSystemMessage(
-                        Component.literal("§cProtected admin block cannot be added: ").append(toAdd.getName())
+                player.displayClientMessage(
+                        Component.literal("§cProtected admin block cannot be added: ").append(toAdd.getName()),
+                        false
                 );
                 cir.setReturnValue(InteractionResult.FAIL);
                 cir.cancel();
@@ -131,12 +133,14 @@ public class MultiPlayerGameModeMixin {
             }
             if (m.getTargetBlocks().contains(toAdd)) {
                 m.removeTargetBlock(toAdd);
-                player.sendSystemMessage(
-                        Component.literal("Removed ").append(toAdd.getName()).append(" from target block list")
+                player.displayClientMessage(
+                        Component.literal("Removed ").append(toAdd.getName()).append(" from target block list"),
+                        false
                 );
             } else if (m.addTargetBlock(toAdd)) {
-                player.sendSystemMessage(
-                        Component.literal("Added ").append(toAdd.getName()).append(" to target block list")
+                player.displayClientMessage(
+                        Component.literal("Added ").append(toAdd.getName()).append(" to target block list"),
+                        false
                 );
             }
             cir.setReturnValue(InteractionResult.FAIL);
